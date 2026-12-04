@@ -1,0 +1,10 @@
+engine: mock
+seed: 42
+rounds: 1
+profiles:
+  loopback: {}
+cases:
+  closed: {kind: decode, input_tokens: 32, output_tokens: 8, count: 8, concurrency: 4}
+  open: {kind: decode, input_tokens: 32, output_tokens: 8, count: 4, rate: 2.0}
+  prefix: {kind: shared, output_tokens: 1, count: 100, concurrency: 4}
+slo: {ttft_ms: 1000, tpot_ms: 500, e2e_ms: 5000, max_error_rate: 0, min_success: 4}

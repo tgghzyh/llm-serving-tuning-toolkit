@@ -1,0 +1,47 @@
+engine: vllm
+catalog: deploy-h20.yaml
+seed: 42
+rounds: 3
+# This sweep is expanded within each question. PCP is never crossed with APC.
+studies:
+  prefill:
+    profiles: [pcp-tp8, pcp-tp4, pcp-tp2]
+    kind: prefill
+    input_tokens: [8192, 16384, 32768]
+    output_tokens: [1]
+    concurrency: [1, 4, 8]
+    count: 200
+  decode:
+    profiles: [decode-marlin, decode-humming]
+    kind: decode
+    input_tokens: [1024, 4096]
+    output_tokens: [256, 512]
+    concurrency: [1, 2, 4, 8, 16]
+    count: 200
+  pcp-decode:
+    profiles: [pcp-tp8, pcp-tp4, pcp-tp2]
+    kind: decode
+    input_tokens: [1024]
+    output_tokens: [256]
+    concurrency: [1, 8]
+    count: 200
+  mixed:
+    profiles: ["cache-*"]
+    kind: mixed
+    output_tokens: [64]
+    concurrency: [8]
+    count: 200
+  shared:
+    profiles: ["cache-*"]
+    kind: shared
+    output_tokens: [64]
+    concurrency: [8]
+    count: 100
+  arrival:
+    profiles: [decode-marlin, decode-humming]
+    kind: decode
+    input_tokens: [1024]
+    output_tokens: [256]
+    rate: [0.5, 1.0, 1.5, 2.0]
+    count: 200
+slo: {ttft_ms: 6000, tpot_ms: 60, e2e_ms: 45000, max_error_rate: 0.01, min_success: 90}
