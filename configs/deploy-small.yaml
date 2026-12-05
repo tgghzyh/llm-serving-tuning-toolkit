@@ -1,0 +1,18 @@
+defaults:
+  model_path: /models/local-small-snapshot
+  model_revision: supply-local-snapshot-sha
+  served_model_name: small
+  hardware: cuda
+  tensor_parallel_size: 1
+  prefill_context_parallel_size: 1
+  kv_cache_dtype: auto
+  max_model_len: 2048
+  max_num_batched_tokens: 512
+  max_num_seqs: 8
+  gpu_memory_utilization: 0.5
+  enable_expert_parallel: false
+  enable_prefix_caching: false
+  enable_chunked_prefill: true
+  enforce_eager: true
+profiles:
+  small: {}

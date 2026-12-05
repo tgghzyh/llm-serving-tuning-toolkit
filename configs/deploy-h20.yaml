@@ -1,0 +1,52 @@
+# Offline snapshot directories. Override the folder for a different local mount.
+defaults:
+  model_path: /models/DeepSeek-V4.1-Flash/snapshots/314113f8a7dadb388215396ba5fbee2c610a04d6
+  model_revision: 314113f8a7dadb388215396ba5fbee2c610a04d6
+  served_model_name: flash
+  hardware: h20
+  dtype: bfloat16
+  tensor_parallel_size: 8
+  prefill_context_parallel_size: 1
+  enable_expert_parallel: true
+  attention_backend: FLASHMLA_SPARSE_DSV41
+  all2all_backend: allgather_reducescatter
+  kv_cache_dtype: fp8_ds_mla
+  moe_backend: marlin
+  block_size: 64
+  engram_config: {cpu_offload: true}
+  max_model_len: 33792
+  max_num_batched_tokens: 4096
+  max_num_seqs: 32
+  gpu_memory_utilization: 0.90
+  enable_prefix_caching: false
+  enable_prompt_tokens_details: true
+  enable_chunked_prefill: true
+  swa_bounded_replay: false
+  enforce_eager: true
+  async_scheduling: false
+  language_model_only: true
+  tokenizer_mode: deepseek_v41
+profiles:
+  pcp-tp8: {}
+  pcp-tp4: {tensor_parallel_size: 4, prefill_context_parallel_size: 2}
+  pcp-tp2: {tensor_parallel_size: 2, prefill_context_parallel_size: 4}
+  decode-marlin: {}
+  decode-humming:
+    moe_backend: humming
+    quantization_config: {moe: {activation: fp8_per_token}}
+  cache-on-2048-16: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 2048, max_num_seqs: 16}
+  cache-on-2048-32: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 2048, max_num_seqs: 32}
+  cache-on-4096-16: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 4096, max_num_seqs: 16}
+  cache-on-4096-32: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 4096, max_num_seqs: 32}
+  cache-on-8192-16: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 8192, max_num_seqs: 16}
+  cache-on-8192-32: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 8192, max_num_seqs: 32}
+  cache-on-16384-16: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 16384, max_num_seqs: 16}
+  cache-on-16384-32: {enable_prefix_caching: true, swa_bounded_replay: true, max_num_batched_tokens: 16384, max_num_seqs: 32}
+  cache-off-2048-16: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 2048, max_num_seqs: 16}
+  cache-off-2048-32: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 2048, max_num_seqs: 32}
+  cache-off-4096-16: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 4096, max_num_seqs: 16}
+  cache-off-4096-32: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 4096, max_num_seqs: 32}
+  cache-off-8192-16: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 8192, max_num_seqs: 16}
+  cache-off-8192-32: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 8192, max_num_seqs: 32}
+  cache-off-16384-16: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 16384, max_num_seqs: 16}
+  cache-off-16384-32: {enable_prefix_caching: false, swa_bounded_replay: false, max_num_batched_tokens: 16384, max_num_seqs: 32}

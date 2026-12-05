@@ -1,0 +1,13 @@
+engine: cpu
+model: TinyStories-1M
+model_revision: 77f1b168e219585646439073245fe87e56b3023e
+seed: 42
+rounds: 3
+profiles:
+  threads1: {threads: 1}
+  threads2: {threads: 2}
+cases:
+  interactive: {kind: decode, input_tokens: 32, output_tokens: 8, count: 16, concurrency: 1}
+  document: {kind: prefill, input_tokens: 256, output_tokens: 1, count: 16, concurrency: 1}
+  mixed: {kind: scaled-mixed, lengths: [256, 32], output_tokens: 8, count: 20, concurrency: 4}
+slo: {ttft_ms: 1000, tpot_ms: 100, e2e_ms: 5000, max_error_rate: 0, min_success: 16}

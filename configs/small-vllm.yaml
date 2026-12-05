@@ -1,0 +1,12 @@
+engine: vllm
+catalog: deploy-small.yaml
+seed: 42
+rounds: 1
+cases:
+  smoke:
+    kind: decode
+    input_tokens: 128
+    output_tokens: 16
+    count: 4
+    concurrency: 1
+slo: {ttft_ms: 6000, tpot_ms: 200, e2e_ms: 15000, max_error_rate: 0, min_success: 4}
